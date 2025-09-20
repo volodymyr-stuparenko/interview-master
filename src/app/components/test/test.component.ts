@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { TodoService } from '../../services/todo.service';
 
 @Component({
   selector: 'app-test',
@@ -9,50 +10,30 @@ import { FormsModule } from '@angular/forms';
   templateUrl: './test.component.html',
   styleUrl: './test.component.scss',
 })
-export class TestComponent {
-  title = 'This is interpolation!';
-  firstName = 'Volodymyr';
-  lastName = 'Stuparenko';
+export class TestComponent implements OnInit {
+  newTask: string = '';
+  tasks: string[] = [];
 
-  isEnabled: boolean = false;
+  constructor(private todoService: TodoService) {}
 
-  isActive: boolean = false;
-  isDisabled: boolean = true;
-
-  isClickedState: boolean = false;
-
-  inputText: string = 'Text';
-
-  // -----------------------------------------------------
-
-  @Input() childMessage: string = '';
-
-  @Output() messageFromChild = new EventEmitter<string>();
-
-  items = [
-    { id: 1, name: 'Apple' },
-    { id: 2, name: 'Banana' },
-    { id: 3, name: 'Orange' },
-    { id: 4, name: 'Kiwi' },
-    { id: 5, name: 'Grape' },
-  ];
-
-  appState = '';
-
-  today = new Date();
-  longText = 'Дуже довгий текст, який необхідно обрізати';
-
-  // -----------------------------------------------------
-
-  getFullName() {
-    return `My name is ${this.firstName} ${this.lastName}`;
+  ngOnInit() {
+    this.tasks = this.todoService.getTasks();
   }
 
-  toggleState() {
-    this.isClickedState = true;
+  addTask() {
+    if (this.newTask.trim() !== '') {
+      this.todoService.addTask(this.newTask.trim());
+      this.newTask = '';
+      this.updateTasks();
+    }
   }
 
-  sendMessageToParent() {
-    this.messageFromChild.emit('I am your son!');
+  removeTask(index: number) {
+    this.todoService.removeTask(index);
+    this.updateTasks();
+  }
+
+  private updateTasks() {
+    this.tasks = this.todoService.getTasks();
   }
 }

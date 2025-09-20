@@ -1,65 +1,17 @@
-<div [className]="'container'">
-  <p>Test works!</p>
-  <p>{{ title }}</p>
-  <!-- Components -->
-  <!-- <p>{{ getFullName() }}</p>
+<div>
+  <div [className]="'todo-container'">
+    <input
+      class="todo-input"
+      [(ngModel)]="newTask"
+      placeholder="Add new task..."
+    />
+    <button class="add-btn" (click)="addTask()">Add</button>
 
-  <p [ngStyle]="{ color: 'red' }">Used here ngStyle</p>
-  <p [ngClass]="{ active: isActive, disabled: isDisabled }">
-    Used here ngClass
-  </p>
-
-  <button [disabled]="!isEnabled">Click here!</button>
-  <div class="event-example" [ngClass]="{ clicked: isClickedState }"></div>
-
-  <button (click)="toggleState()">Toggle state</button> -->
-
-  <!-- <input type="text" [(ngModel)]="inputText" />
-  <p>{{ inputText }}</p> -->
-
-  <!-- <p>{{ childMessage }}</p>
-  <button (click)="sendMessageToParent()">
-    Send a message to your father!
-  </button> -->
-
-  <!-- <p appHighlight [highlightColor]="'green'">
-    наведіть курсор, щоб побачити ефект!
-  </p> -->
-
-  <!-- @if (isClickedState) {
-  <p>Кнопка була натиснена!</p>
-  } @else {
-  <p>Кнопка ще не була натиснена!</p>
-  }
-  <button (click)="toggleState()">Перемкни стейт</button> -->
-
-  <!-- <ul>
-    @for (item of items; track item.id; let idx = $index, e = $even) {
-    <li>Fruit№{{ idx + 1 }}: {{ item.name }}</li>
-    } @empty {
-    <p>There are no items.</p>
-    }
-  </ul> -->
-
-  <!-- Directives -->
-  <!-- @switch (appState) { @case ('active') {
-  <p>Application active!</p>
-  } @case ('paused') {
-  <p>Application paused!</p>
-  } @default {
-  <p>State application unknown.</p>
-  } } -->
-
-  <!-- Pipes -->
-  <!-- <p>{{ today | date : "shortDate" }}</p>
-  <p>{{ "Hello my friends!" | uppercase }}</p>
-  <p>{{ "Hello my friends!" | lowercase }}</p>
-  <p>{{ 1500.5 | currency }}</p>
-  <p>{{ 1.23456789 | number }}</p>
-  <p>{{ 0.5 | percent }}</p>
-  <p>{{ "Hello my friends!" | slice : 1 : 5 }}</p>
-  <p>{{ { name: "John", age: "28" } | json }}</p> -->
-
-  <!-- Використання пайпу 'trancate' для обрізання тексту -->
-  <!-- <p>{{ "Довгий текст, який потребує обрізання" | trancate : 18 }}</p> -->
+    <ul class="todo-list">
+      <li class="todo-item" *ngFor="let task of tasks; let i = index">
+        {{ task }}
+        <button class="remove-btn" (click)="removeTask(i)">Remove</button>
+      </li>
+    </ul>
+  </div>
 </div>
