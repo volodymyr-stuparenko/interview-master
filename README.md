@@ -25,3 +25,13 @@ Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To u
 ## Further help
 
 To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+
+# Сервіси Dependency Injection
+
+## Here's what we will cover in this topic:
+
+The role of services in Angular - defining services and understanding their importance in sharing logic and data.
+
+Dependency Injection (DI) - how Angular uses DI for efficient service management and injecting code into components.
+
+Examples and best practices - practical examples of creating and using services in Angular, with a focus on best practices.
