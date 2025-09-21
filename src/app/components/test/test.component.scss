@@ -1,51 +1,107 @@
-.clicked {
-  color: #ffffff;
+.container {
+  max-width: 450px;
+  margin: 40px auto;
+  padding: 20px;
+  background: #ffffff;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  font-family: Arial, Helvetica, sans-serif;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.todo-container {
+.container:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+}
+
+form div {
+  margin-bottom: 20px;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  margin-top: 20px;
+  position: relative;
 }
 
-.todo-input {
-  width: 300px;
+label {
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #333;
+  font-size: 14px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="number"],
+input[type="password"] {
   padding: 10px;
-  margin-bottom: 10px;
   border: 1px solid #ccc;
-  border-radius: 4px;
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  background-color: #f9f9f9;
 }
 
-.add-btn,
-.remove-btn {
-  margin-left: 10px;
-  padding: 5px 10px;
-  border: none;
-  border-radius: 4px;
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="number"]:focus,
+input[type="password"]:focus {
+  border-color: #4a90e2;
+  background-color: #fff;
+  box-shadow: 0 0 5px rgba(74, 144, 226, 0.4);
+}
+
+input[type="checkbox"] {
+  margin-right: 8px;
+  transform: scale(1.2);
   cursor: pointer;
 }
 
-.add-btn {
-  background-color: #4caf50;
-  color: white;
-  transition: background-color 1s;
+label input[type="checkbox"] + span {
+  cursor: pointer;
 }
 
-.add-btn:hover {
-  background-color: #1a4e1b;
+.error {
+  color: #e63946;
+  font-size: 13px;
+  margin-top: 5px;
+  bottom: -20px;
 }
 
-.remove-btn {
-  background-color: #f44336;
-  color: white;
+input.ng-invalid.ng-touched {
+  border-color: #e63946;
+  background-color: #fff0f0;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
-.todo-list {
-  list-style-type: none;
-  padding: 0;
+button[type="submit"] {
+  background-color: #4a90e2;
+  color: #fff;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
 }
 
-.todo-item {
-  margin: 10px 0;
+button[type="submit"]:hover {
+  background-color: #357abd;
+  transform: translateY(-1px);
+}
+
+button[type="submit"]:disabled {
+  background-color: #b0c4de;
+  cursor: not-allowed;
+  transform: none;
+}
+
+@media (max-width: 500px) {
+  .container {
+    padding: 15px;
+  }
+
+  button[type="submit"] {
+    width: 100%;
+  }
 }
