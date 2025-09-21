@@ -1,17 +1,55 @@
 <div>
-  <div [className]="'todo-container'">
-    <input
-      class="todo-input"
-      [(ngModel)]="newTask"
-      placeholder="Add new task..."
-    />
-    <button class="add-btn" (click)="addTask()">Add</button>
+  <div class="container">
+    <form [formGroup]="complexForm" (ngSubmit)="onSubmit()">
+      <div>
+        <label for="name">Name:</label>
+        <input type="text" formControlName="name" />
+        <div
+          class="error"
+          *ngIf="name?.invalid && name?.touched"
+          [class.show]="name?.invalid && name?.touched"
+        >
+          This value is valid.
+        </div>
+      </div>
 
-    <ul class="todo-list">
-      <li class="todo-item" *ngFor="let task of tasks; let i = index">
-        {{ task }}
-        <button class="remove-btn" (click)="removeTask(i)">Remove</button>
-      </li>
-    </ul>
+      <div>
+        <label for="email">Email:</label>
+        <input type="email" formControlName="email" />
+        <div
+          class="error"
+          *ngIf="email?.invalid && email?.touched"
+          [class.show]="email?.invalid && email?.touched"
+        >
+          This value is valid.
+        </div>
+      </div>
+
+      <div>
+        <label for="age">Age:</label>
+        <input type="number" formControlName="age" />
+        <div
+          class="error"
+          *ngIf="age?.invalid && age?.touched"
+          [class.show]="age?.invalid && age?.touched"
+        >
+          This value is valid.
+        </div>
+      </div>
+
+      <div>
+        <label for="password">Password:</label>
+        <input type="password" formControlName="password" />
+      </div>
+
+      <div>
+        <label>
+          <input type="checkbox" formControlName="consent" />
+          I agree to the terms and conditions
+        </label>
+      </div>
+
+      <button type="submit" [disabled]="!complexForm.valid">Submit</button>
+    </form>
   </div>
 </div>
